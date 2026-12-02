@@ -514,15 +514,33 @@ body.is-unlocked .desktop-screen {
     border-radius: 2px;
 }
 
+.desktop-app-icon-button::before {
+    position: absolute;
+    z-index: 3;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    width: 10px;
+    height: 8px;
+    background: linear-gradient(135deg, rgba(43, 69, 108, 0.97), rgba(15, 24, 39, 0.97));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 8px);
+    transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
+    visibility: hidden;
+}
+
 .desktop-app-icon-button::after {
     position: absolute;
     z-index: 4;
     bottom: calc(100% + 4px);
     left: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    border-radius: 6px;
-    padding: 5px 8px;
-    background: rgba(15, 24, 39, 0.92);
+    border: 1px solid var(--focus);
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: linear-gradient(135deg, rgba(43, 69, 108, 0.97), rgba(15, 24, 39, 0.97));
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     color: #fff;
     content: attr(data-tooltip);
     font-size: 11px;
@@ -530,10 +548,19 @@ body.is-unlocked .desktop-screen {
     line-height: 1.2;
     opacity: 0;
     pointer-events: none;
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    backdrop-filter: blur(10px) saturate(130%);
     transform: translate(-50%, 3px);
     transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
     visibility: hidden;
     white-space: nowrap;
+}
+
+.desktop-app-icon-button:focus-visible::before,
+.desktop-app-icon-button[data-show-hint="true"]::before {
+    opacity: 1;
+    transform: translate(-50%, 5px);
+    visibility: visible;
 }
 
 .desktop-app-icon-button:focus-visible::after,
@@ -546,6 +573,12 @@ body.is-unlocked .desktop-screen {
 @media (hover: hover) and (pointer: fine) {
     .desktop-app-icon-button:hover .desktop-icon-surface::before {
         opacity: 1;
+    }
+
+    .desktop-app-icon-button:hover::before {
+        opacity: 1;
+        transform: translate(-50%, 5px);
+        visibility: visible;
     }
 
     .desktop-app-icon-button:hover::after {

@@ -105,13 +105,10 @@ const applications = [
     { id: "inec", title: "INEC Eligibility Checker", image: "assets/icons/inec-checker.png", searchTerms: "voter eligibility age date birth calculator Nigeria" },
     { id: "mathblox", title: "MathBlox", image: "assets/icons/mathblox.png", searchTerms: "math mathematics area square circle triangle calculator education" },
     { id: "minicart", title: "Mini Cart", image: "assets/icons/cart.png", searchTerms: "shopping cart store ecommerce products basket deployment" },
-    { id: "journal", title: "Learning Journal", image: "assets/icons/learning-journal.png", searchTerms: "learning progress lessons programming experiments" },
-    { id: "github", title: "GitHub", image: "assets/icons/github.png", searchTerms: "repositories source code profile developer" },
     { id: "notes", title: "Notes", image: "assets/icon/note.png", searchTerms: "notes personal information thoughts snippets reminders writing journal" },
     { id: "files", title: "My Files", image: "assets/icons/files.png", searchTerms: "projects assignments coursework resources files" },
     { id: "contact", title: "Contact", image: "assets/icons/contact.png", searchTerms: "email WhatsApp LinkedIn connect social" },
-    { id: "settings", title: "Settings", image: "assets/icons/settings.png", searchTerms: "theme personalization wallpaper preferences" },
-    { id: "recycle", title: "Recycle Bin", image: "assets/icons/recycle-bin.png", searchTerms: "deleted restore trash items" }
+    { id: "settings", title: "Settings", image: "assets/icons/settings.png", searchTerms: "theme personalization wallpaper preferences" }
 ];
 
 const storageKeys = {
@@ -119,7 +116,6 @@ const storageKeys = {
     pinned: "orchidev.pinned.v1",
     recent: "orchidev.recent.v1",
     coursework: "orchidev.coursework.v1",
-    journal: "orchidev.journal.v1",
     notes: "orchidev.notes.v1"
 };
 const defaultPreferences = {
@@ -149,9 +145,9 @@ Object.keys(preferenceOptions).forEach(function (key) {
     }
 });
 const knownApplicationIds = applications.map(function (app) { return app.id; });
-const storedPinnedIds = readStoredJson(storageKeys.pinned, ["about", "gradewise", "files", "journal"]);
+const storedPinnedIds = readStoredJson(storageKeys.pinned, ["about", "gradewise", "files"]);
 const storedRecentIds = readStoredJson(storageKeys.recent, []);
-const pinnedApplicationIds = (Array.isArray(storedPinnedIds) ? storedPinnedIds : ["about", "gradewise", "files", "journal"])
+const pinnedApplicationIds = (Array.isArray(storedPinnedIds) ? storedPinnedIds : ["about", "gradewise", "files"])
     .filter(function (id, index, ids) {
         return knownApplicationIds.includes(id) && ids.indexOf(id) === index;
     });
@@ -161,7 +157,6 @@ const recentlyUsedApplicationIds = (Array.isArray(storedRecentIds) ? storedRecen
     })
     .slice(0, 4);
 const courseworkRecords = readStoredArray(storageKeys.coursework);
-const journalEntries = readStoredArray(storageKeys.journal);
 const notesRecords = readStoredArray(storageKeys.notes);
 const desktopNotifications = [];
 const publishedProjectAppPrefix = "published-project-";
@@ -186,7 +181,7 @@ const projects = {
             "University CGPA Checker: calculate CGPA and determine its degree classification."
         ],
         concepts: ["JavaScript functions", "Conditional statements", "Comparison and logical operators", "DOM manipulation", "Input validation"],
-        liveUrl: "https://gradewise-ochre.vercel.app"
+        liveUrl: "https://samuelojo679.github.io/GradeWise/"
     },
     inec: {
         title: "INEC Eligibility Checker",
@@ -201,7 +196,7 @@ const projects = {
         ],
         concepts: ["JavaScript date handling", "Conditional statements", "Functions and comparisons", "Input validation", "Date-related edge cases"],
         note: "This is a student-built eligibility calculator, not an official INEC verification service.",
-        liveUrl: "https://inecchecker.vercel.app"
+        liveUrl: "https://samuelojo679.github.io/Inec-checker/"
     },
     mathblox: {
         title: "MathBlox",
@@ -215,7 +210,7 @@ const projects = {
             "Triangle area calculator."
         ],
         concepts: ["JavaScript functions", "Mathematical operations", "User input", "DOM manipulation", "Conditional logic and input validation"],
-        liveUrl: "https://mathblox-chi.vercel.app"
+        liveUrl: "https://samuelojo679.github.io/MathBlox/"
     },
     minicart: {
         title: "Mini Cart",
@@ -229,7 +224,7 @@ const projects = {
             "Delete the final item or clear the complete list."
         ],
         concepts: ["JavaScript array handling", "DOM manipulation", "Form input", "User interactions", "Responsive interface design"],
-        liveUrl: "https://myminicart.vercel.app"
+        liveUrl: "https://samuelojo679.github.io/my_mini_cart/"
     }
 };
 
@@ -1154,123 +1149,6 @@ function createEntryCard(entry, kind) {
     return card;
 }
 
-function renderJournalEntries(content) {
-    const list = content.querySelector("[data-journal-list]");
-    list.replaceChildren();
-    if (journalEntries.length === 0) {
-        list.appendChild(createElement("p", "workspace-empty", "No journal entries yet. Add a lesson, experiment or progress note when you are ready."));
-        return;
-    }
-    journalEntries.slice().sort(function (a, b) {
-        return String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt));
-    }).forEach(function (entry) {
-        list.appendChild(createEntryCard(entry, "journal"));
-    });
-}
-
-function makeJournalContent() {
-    const content = createElement("div", "journal-app-content");
-    content.append(
-        createElement("p", "app-kicker", "Learning Journal"),
-        createElement("h2", "", "A learning journey in progress"),
-        createElement("p", "", "A living record of lessons, coding experiments and progress notes. Add entries as your learning develops.")
-    );
-
-    const path = createElement("div", "learning-path");
-    const steps = [
-        {
-            title: "HTML and CSS",
-            text: "Learning how to structure and style websites, build basic pages, and understand layout and visual presentation.",
-            topics: "Page structure · Styling and layout · Visual presentation"
-        },
-        {
-            title: "Bootstrap and responsive design",
-            text: "Learning to use Bootstrap components and layout utilities, and to consider how a website adapts to different screen sizes.",
-            topics: "Bootstrap · Responsive layouts · Mobile-first thinking"
-        },
-        {
-            title: "JavaScript",
-            text: "Developing programming logic, learning variables, functions and conditional statements, and using the DOM to make websites interactive.",
-            topics: "Programming logic · Functions and conditions · DOM manipulation · Practical projects",
-            current: true
-        }
-    ];
-
-    steps.forEach(function (step, index) {
-        const article = createElement("article", "learning-step" + (step.current ? " learning-step-current" : ""));
-        article.appendChild(createElement("span", "learning-step-number", "0" + (index + 1)));
-        const copy = createElement("div");
-        copy.appendChild(createElement("h3", "", step.title));
-        copy.appendChild(createElement("p", "", step.text));
-        copy.appendChild(createElement("p", "learning-step-topics", step.topics));
-        article.appendChild(copy);
-        path.appendChild(article);
-    });
-    content.appendChild(path);
-
-    const section = createElement("section", "workspace-journal-section");
-    section.append(
-        createElement("h3", "", "Journal entries"),
-        createElement("p", "workspace-help", "Entries are saved in this browser on this device.")
-    );
-    const form = createElement("form", "workspace-entry-form");
-    form.dataset.journalForm = "true";
-    const title = addFormField(form, "journal-title", "Title", createElement("input", "form-control"), true);
-    title.type = "text";
-    title.maxLength = 100;
-    title.placeholder = "What did you learn or explore?";
-
-    const category = createSelect([
-        { value: "Lesson" },
-        { value: "Experiment" },
-        { value: "Progress note" }
-    ]);
-    addFormField(form, "journal-category", "Entry type", category, true);
-
-    const notes = addFormField(form, "journal-notes", "Notes", createElement("textarea", "form-control"), true);
-    notes.rows = 3;
-    notes.maxLength = 3000;
-    notes.placeholder = "Describe the concept, experiment or progress.";
-
-    const date = addFormField(form, "journal-date", "Date (optional)", createElement("input", "form-control"));
-    date.type = "date";
-
-    const submit = createElement("button", "primary-button", "Save journal entry");
-    submit.type = "submit";
-    form.appendChild(submit);
-    section.append(form, createElement("div", "workspace-entry-list"));
-    section.lastElementChild.dataset.journalList = "true";
-    content.appendChild(section);
-    renderJournalEntries(content);
-    return content;
-}
-
-function makeGithubContent() {
-    const content = createElement("div", "github-app-content");
-    content.append(
-        createElement("p", "app-kicker", "GitHub"),
-        createElement("h2", "", "Samuel O. Ojo"),
-        createElement("p", "", "Explore the public profile and repositories associated with ORCHIDEV.")
-    );
-    const link = createElement("a", "primary-button");
-    link.href = "https://github.com/samuelojo679";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.append(createIcon("bi-github"), createElement("span", "", "Open GitHub profile"), createIcon("bi-box-arrow-up-right"));
-    content.appendChild(link);
-    return content;
-}
-
-function makeRecycleContent() {
-    const content = createElement("div", "recycle-app-content");
-    content.append(
-        createElement("p", "app-kicker", "Recycle Bin"),
-        createElement("h2", "", "The Recycle Bin is empty."),
-        createElement("p", "", "There are no deleted items in this desktop environment.")
-    );
-    return content;
-}
-
 function makeAboutContent() {
     const layout = createElement("div", "about-window-layout");
     const photo = document.createElement("img");
@@ -1713,15 +1591,6 @@ function createWindowContent(appId) {
     }
     if (appId === "notes") {
         return makeNotesContent();
-    }
-    if (appId === "journal") {
-        return makeJournalContent();
-    }
-    if (appId === "github") {
-        return makeGithubContent();
-    }
-    if (appId === "recycle") {
-        return makeRecycleContent();
     }
     if (appId === "about") {
         return makeAboutContent();
@@ -2409,35 +2278,6 @@ windowLayer.addEventListener("click", function (event) {
     if (themeButton) {
         setTheme(themeButton.dataset.themeChoice);
     }
-});
-
-windowLayer.addEventListener("submit", function (event) {
-    const form = event.target.closest("form[data-journal-form]");
-    if (!form) {
-        return;
-    }
-    event.preventDefault();
-
-    const titleInput = form.querySelector("#journal-title");
-    const notesInput = form.querySelector("#journal-notes");
-    titleInput.setCustomValidity(titleInput.value.trim() ? "" : "Enter a title.");
-    notesInput.setCustomValidity(notesInput.value.trim() ? "" : "Enter some notes.");
-    if (!form.reportValidity()) {
-        return;
-    }
-
-    const now = new Date().toISOString();
-    journalEntries.unshift({
-        id: "journal-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
-        title: titleInput.value.trim(),
-        category: form.querySelector("#journal-category").value,
-        notes: notesInput.value.trim(),
-        date: form.querySelector("#journal-date").value,
-        createdAt: now
-    });
-    writeStoredJson(storageKeys.journal, journalEntries);
-    form.reset();
-    renderJournalEntries(form.closest(".window-content"));
 });
 
 runningWindows.addEventListener("click", function (event) {

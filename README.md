@@ -14,7 +14,7 @@ Then visit `http://localhost:8000`. The desktop uses Bootstrap 5.3.8, Bootstrap 
 
 ## Supabase client configuration
 
-At desktop startup, the workspace dynamically loads the Supabase client to fetch published projects and subscribe to Realtime changes. The desktop itself remains usable without Supabase configuration, but published-project loading and synchronization require a valid local configuration. Copy `js/supabase-config.example.js` to `js/supabase-config.js` and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to your project values. The local config file is gitignored. A root `.env` file is not read by this static site.
+The Supabase client is an optional ES module and is not loaded by the desktop at startup. To configure it locally, copy `js/supabase-config.example.js` to `js/supabase-config.js` and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to your project values. The local config file is gitignored. A root `.env` file is not read by this static site.
 
 The Supabase URL and publishable key are browser-visible values, not secrets. Never use a service-role or secret key here. For static hosting, the deployed site must also receive a `js/supabase-config.js` file at deploy time; provide it through the hosting/deployment configuration rather than committing it. The Supabase client module uses the Supabase JavaScript v2 ESM package from esm.sh, so loading that module requires an internet connection.
 
@@ -33,15 +33,11 @@ The entry point opens on the lock screen. Unlock to reach the desktop. Double-cl
 - INEC Eligibility Checker
 - MathBlox
 - Mini Cart
-- Learning Journal
-- GitHub
-- Notes
 - My Files
-- Recycle Bin
 - Contact
 - Settings
 
-`journey.html` redirects to the desktop with the Learning Journal queued to open after unlocking. The standalone project demos and their source folders are unchanged.
+The former portfolio page URLs redirect to the desktop and open the relevant application after unlocking. The standalone project demos and their source folders are unchanged.
 
 ## Images
 
